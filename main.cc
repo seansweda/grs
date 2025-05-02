@@ -34,6 +34,8 @@ list* cmd = new list;	// in-memory .cmd file
 char filename[PATH_MAX];	// prefix for all output files
 team *ibl[2];			// pointers to the two teams
 
+int quiet = 0;		// use -q for no error beep
+
 // instantiate static objects
 int frame::cont,
     frame::outs,
@@ -195,7 +197,7 @@ play()
 	}
 
 	if ( status == 0 ) {
-	    f0->help( inputstr );
+	    f0->help( inputstr, quiet );
 	}
 
 #ifdef DEBUG
@@ -256,7 +258,7 @@ main(int argc, char *argv[])
     int usage = 0;
 
     int overwrite = 0;
-    while ((c = getopt(argc, argv, "a:h:f:vo")) != EOF)
+    while ((c = getopt(argc, argv, "a:h:f:voq")) != EOF)
     switch (c) {
 	case 'a':	afile = (char *) calloc(PATH_MAX, sizeof(char));
 			snprintf( afile, PATH_MAX, "%s", optarg );
@@ -268,6 +270,8 @@ main(int argc, char *argv[])
 			snprintf( cfile, PATH_MAX, "%s", optarg );
 			break;
 	case 'o':	overwrite = 1;
+			break;
+	case 'q':	quiet = 1;
 			break;
 	case 'v':	fprintf(stderr,"%s",VER);
 #ifdef GIT

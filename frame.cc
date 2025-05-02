@@ -268,8 +268,11 @@ frame::batterup( int bf )
 }
 
     void
-frame::help(char *str)
+frame::help(char *str, int quiet)
 {
+    if ( output == stdout && quiet == 0 ) {
+	fprintf( output, "\a" );
+    }
     if ( *error == '\0' ) {
 	fprintf( output, "Invalid input string: %s\n", str );
     }
