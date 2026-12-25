@@ -692,11 +692,26 @@ frame::outbuf( const char *str, const char *punc )
 	while ( strlen( bigbuf ) > LINEWIDTH - 5 ) {
 	    snprintf( tempstr, MAX_INPUT * 2, "%s", bigbuf );
 
+	    // break at the first space at or after column LINEWIDTH - 15; if the
+	    // rest of the string has no space (a long word or location code at the
+	    // end), break at the last space before it instead.  Never scan past the
+	    // end of the string: running off it read leftover memory up to some
+	    // stray space byte and printed that garbage at the start of the next line.
 	    c = LINEWIDTH - 15;
 	    ptr = tempstr + c;
-	    while ( !( isspace(*ptr) ) ) {
+	    while ( *ptr && !( isspace(*ptr) ) ) {
 		c++;
 		ptr++;
+	    }
+	    if ( *ptr == '\0' ) {
+		c = LINEWIDTH - 15;
+		ptr = tempstr + c;
+		while ( c > 0 && !( isspace(*ptr) ) ) {
+		    c--;
+		    ptr--;
+		}
+		if ( c == 0 )
+		    break;	// no space anywhere: leave the line unwrapped
 	    }
 
 	    ptr++;
