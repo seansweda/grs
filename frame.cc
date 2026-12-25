@@ -18,7 +18,7 @@ frame::frame(team *away, team *home)
     buffer=(char*) calloc(MAX_INPUT * 2, sizeof(char));
     *buffer='\0';
 
-    linescore = (int **) malloc (2 * sizeof(int));
+    linescore = (int **) malloc (2 * sizeof(int *));
     linescore[0] = (int *) calloc ( (size_t)linesize, sizeof(int) );
     linescore[1] = (int *) calloc ( (size_t)linesize, sizeof(int) );
 
