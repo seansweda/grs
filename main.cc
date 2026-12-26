@@ -44,7 +44,8 @@ int frame::cont,
     frame::runs,
     frame::linesize,
     frame::errflag,
-    frame::count;
+    frame::count,
+    frame::halfcount;
 
 int** frame::linescore;
 queue* frame::runners;		// queue to handle inherited runners

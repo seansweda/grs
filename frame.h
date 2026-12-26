@@ -44,7 +44,8 @@ public :
 		   runs,
 		   linesize,
 		   errflag,
-		   count;
+		   count,
+		   halfcount;	// count when "en" began a half-inning
 	static queue *runners;		// queue to handle inherited runners
 	static player *onbase[4];	// array of pointers to batter & runners
 
