@@ -14,6 +14,7 @@ frame::frame(team *away, team *home)
     linesize = 9;	// size of linescore array;
     errflag = 0;
     count = 0;
+    halfcount = -1;
 
     buffer=(char*) calloc(MAX_INPUT * 2, sizeof(char));
     *buffer='\0';

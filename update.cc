@@ -112,6 +112,24 @@ frame::update()
 #ifdef DEBUG
 	print_linescore(stderr);
 #endif
+	// "eg" right after "en": the half-inning "en" started was never played.  Drop its
+	// "XXX n: " heading and go back to the half that ended, so the line score and
+	// play-by-play don't show an extra empty inning.
+	if ( count == halfcount && outs == 0 && runs == 0 ) {
+	    putcmd();
+	    memset( buffer, '\0', MAX_INPUT * 2 );
+	    if ( !(atbat) )
+		inning--;
+	    atbat = (atbat + 1) % 2;
+	    bat = ibl[atbat];
+	    pit = ibl[(atbat + 1) % 2];
+	    for ( i = 0; i < 4; i++ )
+		onbase[i] = NULL;
+	    ibl[0]->decisions();
+	    ibl[1]->decisions();
+	    cont = 0;
+	    return(1);
+	}
 	putcmd();
 	if ( errflag && runs )
 	    pit->unearned(inning, 0);
@@ -945,6 +963,7 @@ frame::update()
 	bat = ibl[atbat];
 //	runadv();
 	onbase[0] = bat->up();
+	halfcount = count;
 	frameput();
 	return(1);
     }
